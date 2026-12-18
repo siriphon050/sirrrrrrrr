@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>จัดการคำขอ | NangRong Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+
+  <section id="config-view" class="narrow" hidden>
+    <h1>ยังไม่ได้ตั้งค่า Supabase</h1>
+    <p class="lead">เปิดไฟล์ <code>js/supabase-client.js</code> แล้วใส่ Project URL และ anon public key จาก Supabase (Project Settings &gt; API)</p>
+  </section>
+
+  <section id="login-view" class="narrow" hidden>
+    <p class="brand">NangRong Digital Studio</p>
+    <h1>เข้าสู่ระบบเจ้าหน้าที่</h1>
+    <form id="login-form" class="login">
+      <div class="field">
+        <label for="login-email">อีเมล</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">รหัสผ่าน</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <p id="login-msg" class="form-status-inline" role="status" aria-live="polite"></p>
+      <button id="login-btn" class="btn primary big" type="submit">เข้าสู่ระบบ</button>
+    </form>
+    <p class="hint"><a href="index.html">กลับไปหน้าแบบฟอร์มลูกค้า</a></p>
+  </section>
+
+  <section id="dash-view" class="dash" hidden>
+    <header class="dash-head">
+      <div>
+        <p class="brand">NangRong Digital Studio</p>
+        <h1>คำขอจากลูกค้า</h1>
+      </div>
+      <div class="who">
+        <span id="who" class="muted"></span>
+        <button id="refresh-btn" class="btn" type="button">โหลดใหม่</button>
+        <button id="logout-btn" class="btn" type="button">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <div id="stats" class="stats"></div>
+    <div id="pipeline" class="pipeline" aria-hidden="true"></div>
+
+    <div class="filters">
+      <div class="field grow">
+        <label for="f-q">ค้นหาชื่อลูกค้าหรือชื่องาน</label>
+        <input id="f-q" type="search" placeholder="พิมพ์ชื่อลูกค้า บริษัท หรือคำในรายละเอียด">
+      </div>
+      <div class="field">
+        <label for="f-status">สถานะ</label>
+        <select id="f-status"><option value="">ทั้งหมด</option></select>
+      </div>
+      <div class="field">
+        <label for="f-service">ประเภทงาน</label>
+        <select id="f-service"><option value="">ทั้งหมด</option></select>
+      </div>
+    </div>
+    <p id="count" class="muted count"></p>
+
+    <div id="list" class="list"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
