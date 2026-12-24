@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Space | ผู้ดูแลระบบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="loginView" style="min-height:100vh;display:grid;place-items:center;padding:20px">
+ <div class="panel login-card"><h2>ผู้ดูแลระบบ</h2><p class="muted">เข้าสู่ระบบด้วยอีเมลแอดมิน</p>
+  <form id="loginForm"><label>อีเมล</label><input id="email" type="email" required><label>รหัสผ่าน</label><input id="password" type="password" required><p></p><button class="btn primary full">เข้าสู่ระบบ</button></form>
+ </div>
+</div>
+<main id="appView" class="main-area hidden">
+ <div class="page">
+  <div class="page-heading"><div><span class="eyebrow green">ADMIN</span><h1>จัดการข้อมูลนักศึกษา</h1><p class="muted" id="count"></p></div><button class="btn outline" id="logoutBtn">ออกจากระบบ</button></div>
+  <div class="file-toolbar"><input id="search" class="search" placeholder="ค้นหารหัส ชื่อ หรือสาขา"><button class="btn primary" id="addBtn">＋ เพิ่มนักศึกษา</button></div>
+  <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>รหัสนักศึกษา</th><th>ชื่อ-นามสกุล</th><th>สาขาวิชา</th><th>ชั้นปี</th><th>อีเมล</th><th>โทรศัพท์</th><th>จัดการ</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+ </div>
+</main>
+<div id="modal" class="modal hidden"><form class="modal-card" id="studentForm"><button type="button" class="modal-close" id="closeBtn">×</button><h3 id="modalTitle"></h3>
+ <label>รหัสนักศึกษา *</label><input name="student_code" required>
+ <label>ชื่อ-นามสกุล *</label><input name="full_name" required>
+ <label>สาขาวิชา</label><input name="department">
+ <label>ชั้นปี</label><input name="year_level" placeholder="ปวส. 1">
+ <label>อีเมล</label><input name="email" type="email">
+ <label>เบอร์โทรศัพท์</label><input name="phone">
+ <button class="btn primary full" id="saveBtn">บันทึก</button></form></div>
+<div id="toast" class="toast" style="z-index:9"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>
